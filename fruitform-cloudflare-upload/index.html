@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="Fruitform creates vibrant freeze-dried fruit powders made from real fruit. Clean ingredients, bold natural color, endless possibilities.">
+  <title>Fruitform — Real Fruit. Beautifully Made.</title>
+  <style>
+    :root{--ink:#20271f;--muted:#687064;--cream:#f7f5ee;--paper:#fffefa;--green:#315b42;--lime:#d9e8a9;--orange:#f3a45d;--line:#e6e5db;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+    .announcement{background:var(--green);color:#f8f7ef;text-align:center;padding:10px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 6.2%;border-bottom:1px solid var(--line);background:rgba(247,245,238,.92);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+    .logo{font-weight:800;font-size:25px;letter-spacing:-1.6px}.logo span{color:#7b9b55}.nav{display:flex;gap:34px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.nav a{transition:opacity .2s}.nav a:hover{opacity:.55}.nav-cta{border:1px solid var(--ink);padding:13px 19px;border-radius:30px}
+    .menu{display:none;background:none;border:0;font-size:24px}
+    .hero{padding:64px 6.2% 72px;display:grid;grid-template-columns:1.02fr .98fr;gap:5%;align-items:center;max-width:1600px;margin:auto}
+    .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:27px;height:1px;background:currentColor}
+    h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,7.4vw,106px);line-height:.94;letter-spacing:-.065em;margin:27px 0 24px;max-width:650px}h1 em{color:var(--green);font-weight:400}
+    .hero-copy{font-size:16px;line-height:1.8;color:var(--muted);max-width:440px}.actions{display:flex;gap:13px;align-items:center;margin-top:34px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 23px;border-radius:40px;background:var(--green);color:white;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--green);transition:.2s}.btn:hover{background:#244531;transform:translateY(-2px)}.btn-outline{background:transparent;color:var(--ink);border-color:#aeb4a7}.btn-outline:hover{background:#eeeee5;color:var(--ink)}
+    .hero-art{min-height:530px;position:relative;display:flex;align-items:center;justify-content:center}.art-bg{position:absolute;inset:5% 4% 4% 7%;border-radius:48% 48% 42% 42%;background:#e9edda;transform:rotate(4deg)}
+    .fruit-orbit{position:absolute;width:88%;height:88%;border:1px solid rgba(49,91,66,.18);border-radius:50%;transform:rotate(-20deg)}
+    .fruit-orbit:before,.fruit-orbit:after{content:"";position:absolute;border-radius:50%;background:#f0a14f;box-shadow:inset -10px -10px 0 rgba(153,78,25,.12)}
+    .fruit-orbit:before{width:100px;height:100px;left:5%;top:17%}.fruit-orbit:after{width:68px;height:68px;right:5%;bottom:13%;background:#d94e59}
+    .powder-card{position:relative;width:min(67%,330px);height:405px;background:linear-gradient(145deg,#fffef9,#e8e7dc);border-radius:13px 13px 24px 24px;box-shadow:0 35px 70px #5363482b;transform:rotate(-5deg);padding:25px 23px;display:flex;flex-direction:column;align-items:center;z-index:2}
+    .pouch-top{height:13px;width:100%;border-bottom:2px dashed #c7c7b9;margin-bottom:22px}.pouch-brand{font-size:12px;font-weight:800;letter-spacing:.2em}.pouch-brand span{color:#7b9b55}.pouch-name{font-family:var(--serif);font-size:37px;line-height:1;margin-top:25px;text-align:center;letter-spacing:-.04em}.pouch-sub{font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;color:#66705e}
+    .berry-art{width:164px;height:145px;margin:19px auto 10px;position:relative}.berry{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f78d9b 0 8%,#cf3e55 42%,#8c233d 100%);box-shadow:inset -7px -8px 0 #711c3429}.berry:nth-child(1){width:75px;height:75px;left:15px;top:42px}.berry:nth-child(2){width:68px;height:68px;left:67px;top:15px;background:radial-gradient(circle at 35% 28%,#ff9ca4 0 8%,#db4b61 48%,#8c233d 100%)}.berry:nth-child(3){width:63px;height:63px;left:91px;top:77px}.berry:nth-child(4){width:47px;height:47px;left:45px;top:83px;background:radial-gradient(circle at 35% 28%,#ffb1ad 0 8%,#d64b5a 48%,#8c233d 100%)}
+    .pouch-foot{margin-top:auto;width:100%;border-top:1px solid #d8d8cb;padding-top:13px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#687064}
+    .floating-note{position:absolute;z-index:3;background:var(--paper);padding:14px 18px;box-shadow:0 12px 30px #263c251a;border-radius:3px;font-family:var(--serif);font-style:italic;font-size:17px}.note-one{top:12%;right:1%;transform:rotate(5deg)}.note-two{bottom:12%;left:1%;transform:rotate(-4deg)}
+    .ticker{background:var(--lime);padding:18px 0;overflow:hidden;white-space:nowrap;color:#2e5039;font-family:var(--serif);font-size:21px;font-style:italic}.ticker span{display:inline-block;padding:0 28px}.ticker b{font-family:var(--sans);font-style:normal;font-size:11px;margin:0 15px}
+    section{padding:100px 6.2%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2{font:400 clamp(42px,5vw,66px)/1 var(--serif);letter-spacing:-.05em;margin:16px 0 0}.section-head p{color:var(--muted);line-height:1.7;max-width:330px;font-size:14px;margin:0}
+    .products{background:var(--paper)}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{min-width:0}.product-visual{height:290px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:4px}.product-visual:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff80;border-radius:50%}
+    .product:nth-child(1) .product-visual{background:#f4e2e4}.product:nth-child(2) .product-visual{background:#f7e7c9}.product:nth-child(3) .product-visual{background:#e6eddc}.product:nth-child(4) .product-visual{background:#f3dfd2}
+    .mini-pack{width:112px;height:164px;background:linear-gradient(140deg,#fffefa,#e9e7db);border-radius:7px 7px 13px 13px;box-shadow:0 18px 35px #3a38252b;position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;padding:16px 10px;transform:rotate(-5deg)}.mini-pack:before{content:"";height:8px;width:100%;border-bottom:1px dashed #c4c3b5;position:absolute;top:7px}.mini-logo{font-size:7px;font-weight:800;letter-spacing:.15em;margin-top:5px}.mini-fruit{font:25px var(--serif);margin-top:17px}.mini-type{font:19px var(--serif);text-align:center;line-height:1.05;margin-top:7px}.mini-foot{font-size:6px;letter-spacing:.1em;margin-top:auto;color:#69715f}
+    .product-info{padding:17px 3px 0}.product-title{font:25px var(--serif);margin:0 0 7px}.product-desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.product-meta{display:flex;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--green)}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;background:#e9eddf}.story-art{height:480px;position:relative;background:#dce5ce;overflow:hidden;display:flex;align-items:center;justify-content:center}.story-circle{width:320px;height:320px;border-radius:50%;background:#f1d9b9;position:absolute}.story-fruit{position:relative;z-index:1;font-size:130px;filter:drop-shadow(0 20px 15px #56604425);transform:rotate(-15deg)}.story-stamp{position:absolute;right:8%;bottom:8%;background:var(--paper);width:105px;height:105px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:9px;letter-spacing:.1em;line-height:1.5;transform:rotate(10deg);padding:12px}
+    .story-copy h2{font:400 clamp(44px,5vw,68px)/.99 var(--serif);letter-spacing:-.05em;margin:20px 0}.story-copy p{color:#626e5e;line-height:1.9;font-size:14px;max-width:480px}.text-link{display:inline-block;margin-top:20px;border-bottom:1px solid var(--green);padding-bottom:7px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+    .benefits{background:var(--paper)}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.benefit{background:var(--paper);padding:34px 30px;min-height:205px}.benefit-num{font:italic 20px var(--serif);color:#91a66e}.benefit h3{font:25px var(--serif);font-weight:400;margin:23px 0 10px}.benefit p{font-size:12px;color:var(--muted);line-height:1.7;margin:0;max-width:290px}
+    .applications{background:#f1eee4}.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.app{height:330px;position:relative;overflow:hidden;padding:25px;display:flex;align-items:end}.app:nth-child(1){background:linear-gradient(145deg,#f4d6c7,#e8bba7)}.app:nth-child(2){background:linear-gradient(145deg,#dce8cb,#a9c28e)}.app:nth-child(3){background:linear-gradient(145deg,#f4e4b9,#e7c77e)}.app-art{position:absolute;inset:0;display:grid;place-items:center;font-size:112px;filter:drop-shadow(0 16px 13px #594c3022)}.app-art span{display:inline-block;transform:rotate(-12deg)}.app-label{position:relative;z-index:1;background:#fffdf2e8;padding:15px 18px;width:100%}.app-label h3{font:26px var(--serif);margin:0 0 4px}.app-label p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+    .cta{background:var(--green);color:#f8f7ef;text-align:center;padding:100px 20px}.cta .eyebrow{justify-content:center;color:var(--lime)}.cta h2{font:400 clamp(48px,7vw,84px)/.98 var(--serif);letter-spacing:-.055em;max-width:800px;margin:23px auto}.cta p{color:#d3ddce;font-size:14px;line-height:1.7;max-width:500px;margin:0 auto}.cta .btn{background:var(--lime);color:var(--green);border-color:var(--lime);margin-top:28px}.cta .btn:hover{background:#e8f1cb}
+    footer{padding:48px 6.2% 28px;background:#202b23;color:#f6f4eb}.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px}.footer-logo{font-size:30px;font-weight:800;letter-spacing:-2px}.footer-logo span{color:var(--lime)}.footer-note{font:italic 22px var(--serif);color:#c8d2bd;max-width:260px}.footer-links{display:flex;gap:30px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;align-items:start}.footer-bottom{border-top:1px solid #ffffff27;padding-top:20px;display:flex;justify-content:space-between;color:#aeb9aa;font-size:10px;letter-spacing:.08em}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:20px;padding-top:55px}.hero-art{min-height:470px}.product-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:45px}.story-art{height:400px}.section-head{align-items:start;flex-direction:column}.app{height:280px}}
+    @media(max-width:600px){header{height:70px;padding:0 5%}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:24px;flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu{display:block}.hero{padding:48px 5% 55px}h1{font-size:62px}.hero-art{min-height:390px}.powder-card{height:330px;width:65%;padding:18px}.pouch-name{font-size:30px}.berry-art{transform:scale(.8);margin:5px auto}.floating-note{font-size:14px}.note-one{right:0}.note-two{left:0}section{padding:70px 5%}.product-grid{gap:12px}.product-visual{height:210px}.mini-pack{transform:scale(.85) rotate(-5deg)}.product-title{font-size:22px}.benefit-grid{grid-template-columns:1fr}.benefit{min-height:0;padding:25px}.benefit h3{margin-top:12px}.app-grid{grid-template-columns:1fr}.app{height:260px}.footer-top{flex-direction:column}.footer-links{flex-wrap:wrap;gap:18px}.footer-bottom{gap:12px;flex-direction:column}.story-art{height:320px}.story-circle{width:240px;height:240px}.story-fruit{font-size:100px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">Real fruit, thoughtfully transformed · Made for makers</div>
+  <header>
+    <a class="logo" href="#home" aria-label="Fruitform home">fruit<span>form</span>.</a>
+    <nav class="nav" id="nav">
+      <a href="#products">Our powders</a><a href="#story">Our story</a><a href="#benefits">Why fruitform</a><a href="#applications">Ideas</a><a class="nav-cta" href="#contact">Get in touch ↗</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A brighter kind of ingredient</div>
+        <h1>Real fruit.<br><em>Beautifully</em><br>made.</h1>
+        <p class="hero-copy">Meet fruit in its most versatile form. Our freeze-dried fruit powders bring vibrant colour, true-to-fruit flavour and simple ingredients to whatever you dream up.</p>
+        <div class="actions"><a class="btn" href="#products">Explore our powders <span aria-hidden="true">&nbsp;↗</span></a><a class="btn btn-outline" href="#story">Discover fruitform</a></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a strawberry freeze-dried fruit powder pouch">
+        <div class="art-bg"></div><div class="fruit-orbit"></div>
+        <div class="powder-card"><div class="pouch-top"></div><div class="pouch-brand">fruit<span>form</span>.</div><div class="pouch-name">Strawberry<br>Powder</div><div class="pouch-sub">100% fruit · Nothing extra</div><div class="berry-art"><i class="berry"></i><i class="berry"></i><i class="berry"></i><i class="berry"></i></div><div class="pouch-foot"><span>Freeze-dried</span><span>Pure fruit goodness</span></div></div>
+        <div class="floating-note note-one">Just fruit. That's the point.</div><div class="floating-note note-two">A little more wonder.</div>
+      </div>
+    </section>
+    <div class="ticker"><span>Good fruit, no fuss</span><b>✳</b><span>Colour from nature</span><b>✳</b><span>Made for creative kitchens</span><b>✳</b><span>Good fruit, no fuss</span><b>✳</b><span>Colour from nature</span></div>
+    <section class="products" id="products">
+      <div class="section-head"><div><div class="eyebrow">The fruit collection</div><h2>Small fruit.<br>Big possibilities.</h2></div><p>Four feel-good favourites to get you started. Pure fruit powders, ready to stir, sprinkle, blend and bake.</p></div>
+      <div class="product-grid">
+        <article class="product"><div class="product-visual"><div class="mini-pack"><div class="mini-logo">fruitform.</div><div class="mini-fruit">✿</div><div class="mini-type">Strawberry</div><div class="mini-foot">100% FRUIT POWDER</div></div></div><div class="product-info"><h3 class="product-title">Strawberry</h3><p class="product-desc">Sweet, bright and beautifully berry-forward.</p><div class="product-meta"><span>Sweet & vibrant</span><span>01 / 04</span></div></div></article>
+        <article class="product"><div class="product-visual"><div class="mini-pack"><div class="mini-logo">fruitform.</div><div class="mini-fruit">☼</div><div class="mini-type">Mango</div><div class="mini-foot">100% FRUIT POWDER</div></div></div><div class="product-info"><h3 class="product-title">Mango</h3><p class="product-desc">A sunny tropical note with a naturally rich taste.</p><div class="product-meta"><span>Sunny & tropical</span><span>02 / 04</span></div></div></article>
+        <article class="product"><div class="product-visual"><div class="mini-pack"><div class="mini-logo">fruitform.</div><div class="mini-fruit">❋</div><div class="mini-type">Blueberry</div><div class="mini-foot">100% FRUIT POWDER</div></div></div><div class="product-info"><h3 class="product-title">Blueberry</h3><p class="product-desc">Deep fruit character with a lovely natural hue.</p><div class="product-meta"><span>Deep & mellow</span><span>03 / 04</span></div></div></article>
+        <article class="product"><div class="product-visual"><div class="mini-pack"><div class="mini-logo">fruitform.</div><div class="mini-fruit">✺</div><div class="mini-type">Raspberry</div><div class="mini-foot">100% FRUIT POWDER</div></div></div><div class="product-info"><h3 class="product-title">Raspberry</h3><p class="product-desc">A lively sweet-tart flavour that stands out.</p><div class="product-meta"><span>Tangy & bold</span><span>04 / 04</span></div></div></article>
+      </div>
+    </section>
+    <section class="story" id="story">
+      <div class="story-art"><div class="story-circle"></div><div class="story-fruit">🍓</div><div class="story-stamp">REAL FRUIT<br>ONLY<br>✳</div></div>
+      <div class="story-copy"><div class="eyebrow">The fruitform way</div><h2>Keep the good.<br>Leave the rest.</h2><p>We believe great ingredients should be simple. Freeze-drying gently removes moisture from real fruit, helping preserve its character and turn it into a convenient, versatile powder.</p><p>No complicated ingredient list. No need to choose between beautiful colour and fruit-forward flavour. Just a little more possibility in every spoonful.</p><a class="text-link" href="#benefits">The good stuff, explained ↗</a></div>
+    </section>
+    <section class="benefits" id="benefits">
+      <div class="section-head"><div><div class="eyebrow">Why you'll love it</div><h2>Nature did the<br>hard part.</h2></div><p>Thoughtfully made ingredients that make everyday creativity feel a little easier.</p></div>
+      <div class="benefit-grid">
+        <div class="benefit"><div class="benefit-num">01 /</div><h3>Real fruit, first</h3><p>Fruit is the hero. Enjoy recognisable ingredients and fruit-forward flavour in every batch.</p></div>
+        <div class="benefit"><div class="benefit-num">02 /</div><h3>Colourful by nature</h3><p>Bring a beautiful pop of fruit-inspired colour to recipes, without artificial-looking shortcuts.</p></div>
+        <div class="benefit"><div class="benefit-num">03 /</div><h3>Made to mix in</h3><p>A convenient powder format for smoothies, baking, desserts, drinks and creative food projects.</p></div>
+      </div>
+    </section>
+    <section class="applications" id="applications">
+      <div class="section-head"><div><div class="eyebrow">A world of ways to use it</div><h2>Make something<br>delicious.</h2></div><p>From the first sip to the final flourish, a spoonful of fruit powder goes a long way.</p></div>
+      <div class="app-grid">
+        <article class="app"><div class="app-art"><span>🥣</span></div><div class="app-label"><h3>Smoothies & drinks</h3><p>Blend a little colour into your day</p></div></article>
+        <article class="app"><div class="app-art"><span>🧁</span></div><div class="app-label"><h3>Baking & desserts</h3><p>Bring fruit to the table</p></div></article>
+        <article class="app"><div class="app-art"><span>🍨</span></div><div class="app-label"><h3>Finishing touches</h3><p>Sprinkle on something special</p></div></article>
+      </div>
+    </section>
+    <section class="cta" id="contact"><div class="eyebrow">Let's make good things</div><h2>Have a recipe<br>in mind?</h2><p>Whether you're a curious home baker, a food creator or a business looking for fruit-forward ingredients, we'd love to hear what you're making.</p><a class="btn" href="mailto:hello@yourbrand.com?subject=Hello%20Fruitform">Start a conversation ↗</a></section>
+  </main>
+  <footer><div class="footer-top"><div><a class="footer-logo" href="#home">fruit<span>form</span>.</a><p style="font-size:12px;color:#aeb9aa;line-height:1.7">Real fruit. Beautifully made.<br>A little more wonder in every spoonful.</p></div><div class="footer-note">Good things grow<br>from simple ingredients.</div><div class="footer-links"><a href="#products">Products</a><a href="#story">Our story</a><a href="#applications">Ideas</a><a href="mailto:hello@yourbrand.com">Contact</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> FRUITFORM. ALL RIGHTS RESERVED.</span><span>MADE WITH A LITTLE MORE FRUIT.</span></div></footer>
+  <script>
+    const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
